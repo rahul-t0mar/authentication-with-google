@@ -36,33 +36,33 @@ const db = new pg.Client({
 });
 db.connect();
 
-app.get("/", (req, res) => {
-  res.render("home.ejs");
+app.get("/", (req, resp) => {
+  resp.render("home.ejs");
 });
 
-app.get("/login", (req, res) => {
-  res.render("login.ejs");
+app.get("/login", (req, resp) => {
+  resp.render("login.ejs");
 });
 
-app.get("/register", (req, res) => {
-  res.render("register.ejs");
+app.get("/register", (req, resp) => {
+  resp.render("register.ejs");
 });
 
-app.get("/logout", (req, res) => {
+app.get("/logout", (req, resp) => {
   req.logout(function (err) {
     if (err) {
       return next(err);
     }
-    res.redirect("/");
+    resp.redirect("/");
   });
 });
 
-app.get("/secrets", (req, res) => {
+app.get("/secrets", (req, resp) => {
   // console.log(req.user);
   if (req.isAuthenticated()) {
     res.render("secrets.ejs");
   } else {
-    res.redirect("/login");
+    resp.redirect("/login");
   }
 });
 
@@ -83,7 +83,7 @@ app.post("/login", passport.authenticate("local",
   })
 );
 
-app.post("/register", async (req, res) => {
+app.post("/register", async (req, resp) => {
   const email = req.body.username;
   const password = req.body.password;
 
@@ -106,7 +106,7 @@ app.post("/register", async (req, res) => {
           const user = result.rows[0];
           req.login(user, (err) => {
             console.log("success");
-            res.redirect("/secrets");
+            resp.redirect("/secrets");
           });
         }
       });
